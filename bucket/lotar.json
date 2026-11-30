@@ -1,16 +1,16 @@
 {
-  "version": "0.16.4",
+  "version": "0.16.5",
   "description": "Local-first task and project management CLI",
   "homepage": "https://github.com/localtaskrepo/lotar",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/localtaskrepo/lotar/releases/download/v0.16.4/lotar-v0.16.4-windows-x64.zip",
-      "hash": "6C084701BD01842F31616B96FF3DFD4064D475D4E2FC4F5C0716EFDA578C49B9"
+      "url": "https://github.com/localtaskrepo/lotar/releases/download/v0.16.5/lotar-v0.16.5-windows-x64.zip",
+      "hash": "AFB0939E58D6777251E8625E3A2BED71078E84FA6CCCC68F9F3369A9EE78CEEC"
     },
     "arm64": {
-      "url": "https://github.com/localtaskrepo/lotar/releases/download/v0.16.4/lotar-v0.16.4-windows-arm64.zip",
-      "hash": "2E631532A149F9548F38936C6AAC8B4618FFF5548C175DF997035B63B4782620"
+      "url": "https://github.com/localtaskrepo/lotar/releases/download/v0.16.5/lotar-v0.16.5-windows-arm64.zip",
+      "hash": "3EEE3B08DEED290291BD766C1C793668559C941C7C8CF091FB6BA0A7C7F1A57F"
     }
   },
   "bin": "lotar.exe",
