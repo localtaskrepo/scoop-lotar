@@ -1,0 +1,66 @@
+# Moves bucket/harnessmux.json to harnessmux's newest stable release with this workflow's own token, then installs it on
+# every system. The other packages here are updated by their own release workflows.
+name: harnessmux
+
+on:
+  schedule:
+    - cron: '23 1,7,13,19 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: harnessmux
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+      version: ${{ steps.update.outputs.version }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # GitHub stops the schedule of a public repository after 60 days without a commit; enabling it again restarts
+      # that count.
+      - run: gh workflow enable harnessmux.yml --repo "$GITHUB_REPOSITORY"
+      # The last step pushes with this token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
+        with:
+          ref: main
+      - id: update
+        run: |
+          .github/scripts/update-harnessmux.sh
+          version=$(jq -r .version bucket/harnessmux.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update harnessmux manifest to v$version" bucket/harnessmux.json
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  install:
+    needs: update
+    if: needs.update.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    env:
+      VERSION: ${{ needs.update.outputs.version }}
+    steps:
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Invoke-RestMethod get.scoop.sh -OutFile install.ps1
+          ./install.ps1 -RunAsAdmin
+          $env:PATH = "$HOME\scoop\shims;$env:PATH"
+          scoop bucket add lotar https://github.com/localtaskrepo/scoop-lotar
+          scoop install lotar/harnessmux
+          $got = harnessmux --version
+          if ($got -ne "harnessmux $env:VERSION") { throw "installed '$got', expected harnessmux $env:VERSION" }
