@@ -1,5 +1,5 @@
 # Moves bucket/harnessmux.json to harnessmux's newest stable release with this workflow's own token, then installs it on
-# every system. The other packages here are updated by their own release workflows.
+# every system. autospec.yml does the same for autospec; lotar's own release workflow updates its manifest.
 name: harnessmux
 
 on:

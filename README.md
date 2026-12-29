@@ -1,7 +1,7 @@
 # Scoop bucket for localtaskrepo CLIs
 
 This repository hosts the Scoop manifests for the `lotar`, `autospec` and `harnessmux` CLIs.
-For `lotar` and `autospec`, each tag update publishes a fresh manifest in `bucket/` that points at the signed Windows release uploaded from the matching main repository.
+For `lotar`, each tag update publishes a fresh manifest in `bucket/` that points at the signed Windows release uploaded from the main repository.
 
 ## Usage
 
@@ -12,8 +12,9 @@ scoop install autospec
 scoop install harnessmux
 ```
 
-## Updating harnessmux
+## Updating autospec and harnessmux
 
-`.github/workflows/harnessmux.yml` looks for a new stable release every 6 hours, checks the archives against its
-`SHA256SUMS`, pushes the new version and checksums to `bucket/harnessmux.json`, and installs it on Windows x64 and
-ARM. Start it by hand with `gh workflow run harnessmux.yml`.
+`.github/workflows/autospec.yml` and `.github/workflows/harnessmux.yml` look for a new stable release every 6 hours,
+check the archives against the release's checksums, push the new version and checksums to `bucket/`, and install it on
+Windows (autospec on x64, harnessmux on x64 and ARM). Start one by hand with `gh workflow run autospec.yml` or
+`gh workflow run harnessmux.yml`.
