@@ -1,16 +1,16 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Run coding-agent CLI sessions over the Agent Client Protocol",
   "homepage": "https://github.com/localtaskrepo/harnessmux",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/localtaskrepo/harnessmux/releases/download/v0.7.0/harnessmux-v0.7.0-x86_64-pc-windows-msvc.zip",
-      "hash": "d3c2d7cdfbfa43d669df926c8b877d77dbc9e3da9ae547d535f6d5f7bd11eaff"
+      "url": "https://github.com/localtaskrepo/harnessmux/releases/download/v0.8.0/harnessmux-v0.8.0-x86_64-pc-windows-msvc.zip",
+      "hash": "90fbf496ad2249405579b8b590b093299af8eb7d703019ac7254f5f2d6e25e1c"
     },
     "arm64": {
-      "url": "https://github.com/localtaskrepo/harnessmux/releases/download/v0.7.0/harnessmux-v0.7.0-aarch64-pc-windows-msvc.zip",
-      "hash": "d366639692a828fd5ad0b1d678854fb8427f652b8a3c15d2753ff058b1576192"
+      "url": "https://github.com/localtaskrepo/harnessmux/releases/download/v0.8.0/harnessmux-v0.8.0-aarch64-pc-windows-msvc.zip",
+      "hash": "669f27eff1087f6767e8ca9f8f406f4718b907bab17255fd5b8c13fb719ce07d"
     }
   },
   "bin": "harnessmux.exe",
